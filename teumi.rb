@@ -4,13 +4,12 @@
 # Each release archive carries `teumi` and `teumi-app-tui`; both are installed,
 # plus a `modron` link to `teumi` for scripts written before the rename (Teumi
 # was called Modron until 2026-12). Archives exist for Apple silicon macOS and
-# x86_64 Linux. On each release: set `version`, and paste the two teumi-* lines
-# of the release's SHA256SUMS into the sha256 fields. The source of truth is
-# packaging/teumi.rb in howlerops/teumi.
+# x86_64 Linux. On each release: bump the version in the two urls and paste
+# the two teumi-* lines of the release's SHA256SUMS into the sha256 fields.
+# The source of truth is packaging/teumi.rb in howlerops/teumi.
 class Teumi < Formula
   desc "Token-efficient Rust AI coding agent harness"
   homepage "https://github.com/howlerops/teumi"
-  version "0.1.8"
   license "MIT"
 
   on_macos do
@@ -43,6 +42,8 @@ class Teumi < Formula
     assert_match version.to_s, shell_output("#{bin}/teumi --version")
     assert_predicate bin/"teumi-app-tui", :executable?
     assert_predicate bin/"modron", :symlink?
-    system bin/"teumi", "smoke", "--provider", "mock"
+    # --approve-all: brew test attaches a terminal, where smoke would
+    # otherwise ask before its sandboxed bash/write steps.
+    system bin/"teumi", "--approve-all", "smoke", "--provider", "mock"
   end
 end
