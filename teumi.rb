@@ -14,15 +14,15 @@ class Teumi < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/howlerops/teumi/releases/download/v0.1.12/teumi-aarch64-apple-darwin.tar.gz"
-      sha256 "507f58a2f0c415a4127150c89c65a19e5e4d975364572b02ef2fe4939d97301f"
+      url "https://github.com/howlerops/teumi/releases/download/v0.1.13/teumi-aarch64-apple-darwin.tar.gz"
+      sha256 "6d8ec471fb0758042d087ce621ea54ef8ef3c69d2d2bc6d8121806552dee3c1e"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/howlerops/teumi/releases/download/v0.1.12/teumi-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "9354db28513ab329dfcfe00c403236295d7a9271d25bc231446221468c45cb4d"
+      url "https://github.com/howlerops/teumi/releases/download/v0.1.13/teumi-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "814526addf35df639c87838892885fbe8f856089bb24af3218a7f5eb1d00c34d"
     end
   end
 
